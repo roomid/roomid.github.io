@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinite Gradient</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #160c30;
+    font-family: Arial, sans-serif;
+}
+
+/* MAIN BACKGROUND */
+.gradient-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    background: #160c30;
+}
+
+/* GRADIENT LAYERS */
+.gradient-layer {
+    position: absolute;
+    inset: -35%;
+    width: 170%;
+    height: 170%;
+    filter: blur(75px);
+    will-change: transform;
+    border-radius: 50%;
+}
+
+.layer-1 {
+    background:
+        radial-gradient(
+            ellipse at 30% 40%,
+            #ff3d8b 0%,
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 70% 65%,
+            #703cff 0%,
+            transparent 40%
+        );
+    animation: moveOne 18s ease-in-out infinite alternate;
+}
+
+.layer-2 {
+    background:
+        radial-gradient(
+            ellipse at 70% 30%,
+            #ff8a3d 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 35% 75%,
+            #1d91ff 0%,
+            transparent 40%
+        );
+    mix-blend-mode: screen;
+    animation: moveTwo 22s ease-in-out infinite alternate;
+}
+
+.layer-3 {
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            #bd42ff 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 80% 80%,
+            #ff477e 0%,
+            transparent 35%
+        );
+    mix-blend-mode: screen;
+    animation: moveThree 25s ease-in-out infinite alternate;
+}
+
+/* INFINITE MOVEMENT */
+@keyframes moveOne {
+    0% {
+        transform: translate(-8%, -5%) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translate(8%, 8%) rotate(90deg) scale(1.15);
+    }
+    100% {
+        transform: translate(-3%, 12%) rotate(180deg) scale(1.1);
+    }
+}
+
+@keyframes moveTwo {
+    0% {
+        transform: translate(8%, 5%) rotate(0deg) scale(1.1);
+    }
+    50% {
+        transform: translate(-10%, -8%) rotate(-100deg) scale(1);
+    }
+    100% {
+        transform: translate(5%, -10%) rotate(-180deg) scale(1.2);
+    }
+}
+
+@keyframes moveThree {
+    0% {
+        transform: translate(0%, 10%) rotate(0deg);
+    }
+    50% {
+        transform: translate(-8%, -5%) rotate(120deg);
+    }
+    100% {
+        transform: translate(10%, 5%) rotate(240deg);
+    }
+}
+
+/* GRAIN TEXTURE */
+.noise {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.17;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* CURSOR INTERACTION */
+.cursor-gradient {
+    position: absolute;
+    width: 45vw;
+    height: 45vw;
+    min-width: 300px;
+    min-height: 300px;
+    max-width: 700px;
+    max-height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.15),
+        rgba(255, 100, 200, 0.12) 30%,
+        transparent 70%
+    );
+    filter: blur(35px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 3;
+    will-change: left, top;
+}
+
+/* CONTENT */
+.content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    pointer-events: none;
+    padding: 20px;
+}
+
+.content h1 {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -5px;
+    line-height: 1;
+    text-shadow: 0 5px 40px rgba(0,0,0,.12);
+}
+
+.content p {
+    margin-top: 25px;
+    font-size: clamp(0.85rem, 2vw, 1.2rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: .85;
+}
+
+.content .hint {
+    position: absolute;
+    bottom: 40px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: .65;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .gradient-layer {
+        filter: blur(55px);
+    }
+
+    .content h1 {
+        letter-spacing: -2px;
+    }
+
+    .content p {
+        letter-spacing: 2px;
+    }
+
+    .cursor-gradient {
+        width: 80vw;
+        height: 80vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gradient-layer {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="gradient-container">
+
+    <div class="gradient-layer layer-1"></div>
+    <div class="gradient-layer layer-2"></div>
+    <div class="gradient-layer layer-3"></div>
+
+    <div class="cursor-gradient" id="cursorGradient"></div>
+
+    <div class="noise"></div>
+
+    <div class="content">
+        <h1>Roomid</h1>
+        <p>Welcome and this is us!</p>
+      
+    </div>
+
+</div>
+
+<script>
+const cursor = document.getElementById("cursorGradient");
+
+let targetX = window.innerWidth / 2;
+let targetY = window.innerHeight / 2;
+
+let currentX = targetX;
+let currentY = targetY;
+
+// Mouse movement
+document.addEventListener("mousemove", (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+});
+
+// Touch movement for mobile
+document.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 0) {
+        targetX = e.touches[0].clientX;
+        targetY = e.touches[0].clientY;
+    }
+}, { passive: true });
+
+// Smooth animation
+function animateCursor() {
+
+    currentX += (targetX - currentX) * 0.045;
+    currentY += (targetY - currentY) * 0.045;
+
+    cursor.style.left = currentX + "px";
+    cursor.style.top = currentY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+// Recenter on resize
+window.addEventListener("resize", () => {
+    targetX = window.innerWidth / 2;
+    targetY = window.innerHeight / 2;
+});
+</script>
+
+</body>
+</html>
